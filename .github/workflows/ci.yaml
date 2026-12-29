@@ -1,13 +1,35 @@
-name: Demo Workflow
+name: CI Workflow
 
-on: push
+on:
+  pull_request:
+    brances: [main]
+  push:
+    brances: [main]
+  workflow_dispatch:
 
 jobs:
-  demo:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
 
-      - name: List Files
-        run: ls -la
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint checks
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Build App
+        run: npm run build
