@@ -2,9 +2,9 @@ name: CI Workflow
 
 on:
   pull_request:
-    brances: [main]
+    branches: [main]
   push:
-    brances: [main]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
